@@ -50,40 +50,11 @@ Example: Find all weapons with a minimum level of 100.  This could be handy
          if you want to look at your dam types to see if you want to tweak
          something.
 > @Gdinv search type weapon minLevel 100@w
- 
-@WLvl Name of Weapon           Type     Ave Wgt   HR   DR Dam Type Specials Int
-@W100@w @YAxe of @RAardwolf@w          @x255dagger   @G300@W @G  2@W @G  10@W @G  10@W Light    vorpal   0
-@W100@w @YDagger of @RAardwolf@w       @x255dagger   @G300@W @G 10@W @G  10@W @G  10@W Pierce   sharp    0
-@W110@w @YDagger of @RAardwolf@w       @x255dagger   @G330@W @G  5@W @G  11@W @G  11@W Bash     sharp    0
-@W110@w @YSword of @RAardwolf@w        @x255dagger   @G330@W @G 17@W @G  14@W @G  14@W Pierce   flaming  0
-@W120@w @YAxe of @RAardwolf@w          @x255dagger   @G360@W @G 20@W @G  12@W @G  12@W Bash     vorpal   0
-@W120@w @YDagger of @RAardwolf@w       @x255dagger   @G360@W @G  5@W @G  12@W @G  12@W Mental   sharp    0
-@W120@w @YDagger of @RAardwolf@w       @x255dagger   @G360@W @G 10@W @G  12@W @G  12@W Pierce   sharp    0
-@W140@w @YAxe of @RAardwolf@w          @x255dagger   @G420@W @G  1@W @G  14@W @G  14@W Pierce   flaming  0
-@W140@w @YDagger of @RAardwolf@w       @x255dagger   @G420@W @G 10@W @G  14@W @G  14@W Light    sharp    0
-@W160@w @YAxe of @RAardwolf@w          @x255dagger   @G480@W @G 20@W @G  16@W @G  16@W Slash    vorpal   0
-@W160@w @YDagger of @RAardwolf@w       @x255dagger   @G480@W @G 10@W @G  16@W @G  16@W Pierce   sharp    0
-@W180@w @YDagger of @RAardwolf@w       @x255dagger   @G540@W @G  5@W @G  18@W @G  18@W Mental   sharp    0
-@W180@w @YDagger of @RAardwolf@w       @x255dagger   @G540@W @G 10@W @G  18@W @G  18@W Pierce   sharp    0
-@W201@w @YAxe of @RAardwolf@w          @x255dagger   @G603@W @G 20@W @G  20@W @G  20@W Slash    vorpal   0
-@W201@w @YDagger of @RAardwolf@w       @x255dagger   @G603@W @G 10@W @G  20@W @G  20@W Pierce   sharp    0
-@W211@w @YAxe of @RAardwolf@w          @x255dagger   @G633@W @G 20@W @G  21@W @G  21@W Pierce   vorpal   0
-@W211@w @YDagger of @RAardwolf@w       @x255dagger   @G633@W @G  5@W @G 105@W @G 105@W Mental   sharp    0
-@W221@w @YDagger of @RAardwolf@w       @x255dagger   @G663@W @G 10@W @G  22@W @G  22@W Pierce   sharp    0
-@w
+
 Example: Find all equipment for your fingers that provides at least 5 str or
          at least 5 dex
 > @Gdinv search wearable finger minStr 5 || wearable finger minDex 5@w
  
-@WLvl Name of Armor            Type       HR   DR Int Wis Lck Str Dex Con Res
-@W 71@w @W>@M.@m: @WA @R[CONFIDENTIAL] @wSou @x255finger   @G   6@W @G   4@W   0   0 @G  1@W @G  6@W   0   0 @G  4
-@W131@w @RPri@rnter @MBea@mring@w          @x255finger      0 @G  12@W   0   0 @G  1@W @G  9@W   0   0 @G  7
-@W171@w @DBlack @wand @WWhite @RPiano @wke @x255finger      0 @G  18@W   0 @G  4@W @G  4@W @G  8@W @G  4@W   0 @G 10
-@W171@w a @x166copper @cbird @x166ring@w       @x255finger   @G  14@W @G   8@W   0 @G  4@W @G  3@W @G  6@W @G  7@W   0 @G 10
-@W171@w a @x166copper @cbird @x166ring@w       @x255finger   @G   8@W @G  14@W   0 @G  4@W @G  3@W @G  6@W @G  7@W   0 @G 10
-@W200@w @YG@yold @WS@wignet of @CL@cocksley  @x255finger   @G  10@W @G  26@W   0 @G  4@W @G  7@W @G 10@W   0   0 @G 11
-@W200@w @YG@yold @WS@wignet of @CL@cocksley  @x255finger   @G  10@W @G  26@W   0 @G  3@W @G  5@W @G 10@W   0   0 @G 11
-@w
 How many times have you seen someone ask how to get items of a certain level
 from their bag?  That is easy now.  Let's get all of our level 71 armor and
 put it in our main inventory.  This will pull the equipment from any
@@ -140,9 +111,12 @@ pills in the third bag, and portals in the fourth bag.  Here's how I would
 add the queries to my containers:
   > @Gdinv add bag type armor maxlevel 160 || type weapon maxlevel 160 || 
     type light maxlevel 160 || key aardwolf maxlevel 160@w
+
   > @Gdinv add 2.bag type armor minlevel 161 || type weapon minlevel 161 || 
     type light minlevel 161 || key aardwolf minlevel 161@w
+
   > @Gdinv add 3.bag type potion || type pill@w
+
   > @Gdinv add 4.bag type portal@w
  
 Once the containers know what items they "own", we can "dinv organize ..."
@@ -230,7 +204,6 @@ unless you manually change them.
 @w  @y         int @W= @G15.000
 @w  @y         wis @W= @G15.000@w
  
-@YTo be continued in the next note...@w
 I've included a snippet from the output displaying a "priority" for a primary
 psi with at least one melee class.  I'm continually tweaking this, but this
 is what I'm leveling with at the moment.  Str and dex are emphasized more
@@ -352,42 +325,11 @@ helpful (and fun!) to generate large reports covering all my equipment at
 every level.  Yeah, I'm probably strange that way :)
  
 > @Gdinv analyze display psi-melee waist@w
- 
-@Y--------------------------------------------@W Level  11 @Y----------------
-@w
-@WLvl Name of Armor            Type       HR   DR Int Wis Lck Str Dex Con
-@W  1@w @G>>@W @C(@W+@C) @WS@Ctif@Wf B@Creez@We @C(@W+@C)  @Gwaist   @W    0 @G   8@W @G  2@W   0 @G  3@W   0   0   0
-@w
-@Y--------------------------------------------@W Level  41 @Y----------------
-@w
-@WLvl Name of Armor            Type       HR   DR Int Wis Lck Str Dex Con
-@W  1@w @R<<@W @C(@W+@C) @WS@Ctif@Wf B@Creez@We @C(@W+@C)  @Gwaist   @W    0 @G   8@W @G  2@W   0 @G  3@W   0   0   0
-@W 41@w @G>>@W @Da @YGold Pleated @MSchent @x255waist    @G   6@W @G   4@W   0   0 @G  3@W @G  4@W   0 @G  2@W @G
-@w
-@Y--------------------------------------------@W Level  51 @Y----------------
-@w
-@WLvl Name of Armor            Type       HR   DR Int Wis Lck Str Dex Con
-@W 41@w @R<<@W @Da @YGold Pleated @MSchent @x255waist    @G   6@W @G   4@W   0   0 @G  3@W @G  4@W   0 @G  2@W
-@W 41@w @G>>@W {-=@rSha@wdow Gu@rild@W=-}@w    @x255waist    @G   3@W @G   4@W @G  1@W @G  4@W @G  4@W @G  1@W @G  1@W @G  1
-@w
-@Y--------------------------------------------@W Level  71 @Y----------------
-@w
-@WLvl Name of Armor            Type       HR   DR Int Wis Lck Str Dex Con
-@W 41@w @R<<@W {-=@rSha@wdow Gu@rild@W=-}@w    @x255waist    @G   3@W @G   4@W @G  1@W @G  4@W @G  4@W @G  1@W @G  1@W @G  1
-@W 71@w @G>>@W >@M.@m: @R$$$@Cuperman Brief  @x255waist       0 @G  12@W @G  5@W @G  2@W @G  2@W   0   0   0
-@w
-@Y--------------------------------------------@W Level 121 @Y----------------
-@w
-@WLvl Name of Armor            Type       HR   DR Int Wis Lck Str Dex Con
-@W 71@w @R<<@W >@M.@m: @R$$$@Cuperman Brief  @x255waist       0 @G  12@W @G  5@W @G  2@W @G  2@W   0   0   0
-@W121@w @G>>@W the @mH@Mex @mS@Merpent@w       @x255waist    @G   6@W @G  12@W @G 12@W @G  3@W @G  7@W   0   0   0
-@w
-@Y--------------------------------------------@W Level 200 @Y----------------
-@w
-@WLvl Name of Armor            Type       HR   DR Int Wis Lck Str Dex Con
-@W121@w @R<<@W the @mH@Mex @mS@Merpent@w       @x255waist    @G   6@W @G  12@W @G 12@W @G  3@W @G  7@W   0   0   0
-@W200@w @G>>@W a @YS@ytu@wdd@yed @YL@yea@wth@yer @YB@ye  @x255waist    @G  10@W @G  23@W   0 @G  4@W @G  2@W @G 25@W   0   0
-@w
+
+NOTE: I temporarily removed the output here.  It was formatted for the mud's
+color scheme and it looked horrible here.  You can run the command yourself
+and see the output in all of its glory on Aardwolf :)  
+
 But wait, there's more!  You can pick a specific item and do a deep analysis
 on exactly what benefits it provides for every equipment set at every level.
 See "dinv help usage" and "dinv help compare" for instructions on how to 
