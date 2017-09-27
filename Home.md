@@ -49,31 +49,31 @@ find if you identify an item.
 Example: Find all weapons with a minimum level of 100.  This could be handy
          if you want to look at your dam types to see if you want to tweak
          something.
-> @Gdinv search type weapon minLevel 100@w
+> dinv search type weapon minLevel 100
 
 Example: Find all equipment for your fingers that provides at least 5 str or
          at least 5 dex
-> @Gdinv search wearable finger minStr 5 || wearable finger minDex 5@w
+> dinv search wearable finger minStr 5 || wearable finger minDex 5
  
 How many times have you seen someone ask how to get items of a certain level
 from their bag?  That is easy now.  Let's get all of our level 71 armor and
 put it in our main inventory.  This will pull the equipment from any
 containers you have.  You don't need to remember where you put the items :)
 See "dinv help get" for more examples.
-  > @Gdinv get level 71 type armor@w
+  > dinv get level 71 type armor
  
 You can also put items away into containers easily ("dinv help put").  Let's
 put all of our quest items (quest equipment has the keyword "aardwolf") into
 the container "3.bag".  This will remove equipment you are wearing if
 necessary.  It will also remove any matching items from other containers and
 put them into 3.bag.
-  > @Gdinv put 3.bag keyword aardwolf@w
+  > dinv put 3.bag keyword aardwolf
  
 Some people like to keep bags of keys in their manors.  Here is an easy way
 to put everything that has a type of "key" or a flag named "isKey" into the
 container named "2.box".  This will pull items from anywhere on you, including
 your keychain.
-  > @Gdinv put 2.box type key || flag isKey@w
+  > dinv put 2.box type key || flag isKey
  
 As convenient as the "dinv put ..." command is, wouldn't it be great if you
 didn't need to remember where you want to keep your items?  The plugin
@@ -83,7 +83,7 @@ command as described at "dinv help store".  Let's store those level 71 items
 we got out in the previous example so that each item goes back into whichever
 container it was in previously.  This is a convenient way to handle equipment
 sets.  Don't worry -- we'll get to equipment sets before too long :)
-  > @Gdinv store level 71@w
+  > dinv store level 71
  
 The plugin even gives you the ability to add or remove custom keywords from
 items and then use those keywords with any of the "dinv [whatever] ..." modes.
@@ -96,9 +96,11 @@ are done.  For the sake of this example, let's say that the name of the bag
 containing the equipment is "2.bag".  That means that the relative location
 ("dinv help search" and "dinv help query" explain what a relative location is)
 of the items is "2.bag".  See "dinv help keyword" for more examples.
-  > @Gdinv keyword add borrowedFromBob rlocation 2.bag@w
+  > dinv keyword add borrowedFromBob rlocation 2.bag
+
   > [Use the items]
-  > @Gdinv put 2.bag keyword borrowedFromBob@w
+
+  > dinv put 2.bag keyword borrowedFromBob
  
 The "dinv put ..." and "dinv store ..." commands are incredibly handy.  But
 wouldn't it be even nicer if we could assign one or more item queries to 
@@ -109,45 +111,45 @@ bags for my primary character.  I keep equipment from levels 1 - 160 in the
 first bag, equipment from levels 161 - 291 in the second bag, potions and
 pills in the third bag, and portals in the fourth bag.  Here's how I would
 add the queries to my containers:
-  > @Gdinv add bag type armor maxlevel 160 || type weapon maxlevel 160 || 
-    type light maxlevel 160 || key aardwolf maxlevel 160@w
+  > dinv add bag type armor maxlevel 160 || type weapon maxlevel 160 || 
+    type light maxlevel 160 || key aardwolf maxlevel 160
 
-  > @Gdinv add 2.bag type armor minlevel 161 || type weapon minlevel 161 || 
-    type light minlevel 161 || key aardwolf minlevel 161@w
+  > dinv add 2.bag type armor minlevel 161 || type weapon minlevel 161 || 
+    type light minlevel 161 || key aardwolf minlevel 161
 
-  > @Gdinv add 3.bag type potion || type pill@w
+  > dinv add 3.bag type potion || type pill
 
-  > @Gdinv add 4.bag type portal@w
+  > dinv add 4.bag type portal
  
 Once the containers know what items they "own", we can "dinv organize ..."
 whichever items we want and any items matching the organize query will see if
 they need to move to a container.  Let's move all potions and pills to their
 container.
- > @Gdinv organize type potion || type pill"@w
+ > dinv organize type potion || type pill"
  
 In this example, let's say that you notice a "Sword of Awesomeness" in your
 main inventory and you want to move it to whichever container it belongs.
 We can use the relative name "awesomeness" to indicate which item we want.
- > @Gdinv organize rname awesomeness@w
+ > dinv organize rname awesomeness
  
 An empty query string (in other words, you don't give one) matches everything
 in your inventory.  If you are remorting and want to put all of your equipment
 away, use an empty query.  Boom.  Everything is now nicely organized :)
- > @Gdinv organize@w
+ > dinv organize
  
 Ok, hopefully your appetite has been appropriately whetted :)  Now let's get
 to the really fun stuff -- equipment sets!
  
 You can take a "snapshot" of the equipment you are wearing at any given time.
 See "dinv help snapshot".
- > @Gdinv snapshot create myAwesomeLevel131Set@w
+ > dinv snapshot create myAwesomeLevel131Set
  
 You can list all of your snapshots, display detailed info on what a particular
 snapshot contains, and delete snapshots.  The helpfile covers all of those
 cases.  For now, here is a quick example of how to wear a snapshot.  This will
 remove any equipment that is not in the snapshot, store those items, get all
 items in the snapshot, and wear them.  Easy peasy.
- > @Gdinv snapshot wear myAwesomeLevel131Set@w
+ > dinv snapshot wear myAwesomeLevel131Set
  
 But wait...there's more!  I suspect that most people won't even bother to use
 snapshots once they learn how to create and use stat priorities (see the
@@ -190,19 +192,19 @@ to change your stat weighting values.  The helpfiles cover that too.
 Here is how a primary psi's stats are weighted in aard's default scoring
 system.  The same weightings are used from level 1 all the way up to 291
 unless you manually change them.
- > @Gdinv priority display psi
+ > dinv priority display psi
  
-@WPriority "@Cpsi@W": Levels @G1@W - @G291
-@w  @y      avedam @W= @G4.000
-@w  @y  offhandDam @W= @G4.000
-@w  @y         dam @W= @G5.000
-@w  @y         hit @W= @G5.000
-@w  @y         con @W= @G10.000
-@w  @y         str @W= @G10.000
-@w  @y         dex @W= @G10.000
-@w  @y        luck @W= @G12.000
-@w  @y         int @W= @G15.000
-@w  @y         wis @W= @G15.000@w
+Priority "psi": Levels 1 - 291
+        avedam = 4.000
+    offhandDam = 4.000
+           dam = 5.000
+           hit = 5.000
+           con = 10.000
+           str = 10.000
+           dex = 10.000
+          luck = 12.000
+           int = 15.000
+           wis = 15.000
  
 I've included a snippet from the output displaying a "priority" for a primary
 psi with at least one melee class.  I'm continually tweaking this, but this
@@ -226,64 +228,64 @@ do what you want though.  The vanilla class stats I "borrowed" from aard's
 "compare set" command use 15 points for a primary stat and then go down from
 there for other stats.  It really doesn't matter.
  
- > @Gdinv priority display psi-melee
+ > dinv priority display psi-melee
  
-@WPriority "@Cpsi-melee@W": Levels @G1@W - @G50
-@w  @y        mana @W= @R0.010
-@w  @y          hp @W= @R0.020
-@w  @y     allphys @W= @R0.030
-@w  @y    allmagic @W= @R0.030
-@w  @y         con @W= @R0.200
-@w  @y  offhandDam @W= @R0.330
-@w  @y         wis @W= 0.700
-@w  @y         dex @W= 0.800
-@w  @y         int @W= 0.800
-@w  @y         hit @W= 0.850
-@w  @y         dam @W= 0.900
-@w  @y      avedam @W= 1.000
-@w  @y        luck @W= 1.000
-@w  @y         str @W= 1.000
-@w  @y    irongrip @W= @G2.000
-@w  @y  detectevil @W= @G2.000
-@w  @y  detectgood @W= @G2.000
-@w  @ydetecthidden @W= @G3.000
-@w  @y detectinvis @W= @G4.000
-@w  @yregeneration @W= @G5.000
-@w  @y      flying @W= @G5.000
-@w  @y      shield @W= @G5.000
-@w  @y       invis @W= @G10.000
-@w  @y   dualwield @W= @G20.000
-@w  @y       haste @W= @G20.000
-@w  @y   sanctuary @W= @G50.000
-@WPriority "@Cpsi-melee@W": Levels @G51@W - @G70
-@w  @y          hp @W= @R0.010
-@w  @y        mana @W= @R0.010
-@w  @y    allmagic @W= @R0.030
-@w  @y     allphys @W= @R0.050
-@w  @y         con @W= @R0.200
-@w  @y  offhandDam @W= @R0.400
-@w  @y         dex @W= @R0.500
-@w  @y         wis @W= 0.800
-@w  @y         hit @W= 0.800
-@w  @y         dam @W= 0.900
-@w  @y         int @W= 1.000
-@w  @y        luck @W= 1.000
-@w  @y      avedam @W= 1.000
-@w  @y         str @W= 1.000
-@w  @y  detectevil @W= @G2.000
-@w  @y  detectgood @W= @G2.000
-@w  @ydetecthidden @W= @G3.000
-@w  @y    irongrip @W= @G3.000
-@w  @y detectinvis @W= @G4.000
-@w  @y      flying @W= @G4.000
-@w  @y       invis @W= @G5.000
-@w  @y      shield @W= @G5.000
-@w  @y       haste @W= @G5.000
-@w  @yregeneration @W= @G5.000
-@w  @y   sanctuary @W= @G10.000
-@w
+Priority "psi-melee": Levels 1 - 50
+          mana = @R0.010
+            hp = @R0.020
+       allphys = @R0.030
+      allmagic = @R0.030
+           con = @R0.200
+    offhandDam = @R0.330
+           wis = 0.700
+           dex = 0.800
+           int = 0.800
+           hit = 0.850
+           dam = 0.900
+        avedam = 1.000
+          luck = 1.000
+           str = 1.000
+      irongrip = 2.000
+    detectevil = 2.000
+    detectgood = 2.000
+  detecthidden = 3.000
+   detectinvis = 4.000
+  regeneration = 5.000
+        flying = 5.000
+        shield = 5.000
+         invis = 10.000
+     dualwield = 20.000
+         haste = 20.000
+     sanctuary = 50.000
+Priority "psi-melee": Levels 51 - 70
+            hp = @R0.010
+          mana = @R0.010
+      allmagic = @R0.030
+       allphys = @R0.050
+           con = @R0.200
+    offhandDam = @R0.400
+           dex = @R0.500
+           wis = 0.800
+           hit = 0.800
+           dam = 0.900
+           int = 1.000
+          luck = 1.000
+        avedam = 1.000
+           str = 1.000
+    detectevil = 2.000
+    detectgood = 2.000
+  detecthidden = 3.000
+      irongrip = 3.000
+   detectinvis = 4.000
+        flying = 4.000
+         invis = 5.000
+        shield = 5.000
+         haste = 5.000
+  regeneration = 5.000
+     sanctuary = 10.000
+
 So...let's wear a "psi-melee" dynamic set for your current level:
- >@Gdinv set wear psi-melee@w
+ >dinv set wear psi-melee
  
 You can also display a dynamic set for any level.  This is (in theory) what
 you would wear at the specified level based on what the plugin knows about
@@ -300,7 +302,7 @@ Similarly, if you typically don't bother with spellups, the plugin will learn
 that too and base its estimates accordingly.  In short, the plugin can *know*
 your optimal equipment for your current state but it must *estimate* your
 optimal equipment for other levels. 
- >@Gdinv set display psi-melee 42@w
+ >dinv set display psi-melee 42
  
 You can also create priorities for specific scenarios.  For example, I use an
 "enchanter" priority so that I can quickly and easily wear a set that boosts
@@ -324,7 +326,7 @@ note -- more stats would normally be shown on each line.  I find it very
 helpful (and fun!) to generate large reports covering all my equipment at
 every level.  Yeah, I'm probably strange that way :)
  
-> @Gdinv analyze display psi-melee waist@w
+> dinv analyze display psi-melee waist
 
 NOTE: I temporarily removed the output here.  It was formatted for the mud's
 color scheme and it looked horrible here.  You can run the command yourself
