@@ -1,4 +1,4 @@
-Welcome to the aard-plugins wiki!
+Welcome to Durel's aard-plugins wiki!
 
 The aard_inventory.xml plugin is an inventory manager for the MUSHclient mud client designed for the Aardwolf mud.
 
@@ -8,7 +8,7 @@ Perform the following steps to install the plugin:
   3. Click the "Add" button
   4. Navigate to the "aard_inventory.xml" file, select it, and click "Open"
 
-Use the plugin's help system for instructions.  You will want to start with the following help files:
+Use the plugin's help system for details on how to use the plugin.  You will want to start with the following help files:
   * dinv help  (to list all options)
   * dinv help build
   * dinv help refresh
