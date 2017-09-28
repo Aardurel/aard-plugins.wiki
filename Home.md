@@ -111,15 +111,15 @@ bags for my primary character.  I keep equipment from levels 1 - 160 in the
 first bag, equipment from levels 161 - 291 in the second bag, potions and
 pills in the third bag, and portals in the fourth bag.  Here's how I would
 add the queries to my containers:
-  > dinv add bag type armor maxlevel 160 || type weapon maxlevel 160 || 
+  > dinv organize add bag type armor maxlevel 160 || type weapon maxlevel 160 || 
     type light maxlevel 160 || key aardwolf maxlevel 160
 
-  > dinv add 2.bag type armor minlevel 161 || type weapon minlevel 161 || 
+  > dinv organize add 2.bag type armor minlevel 161 || type weapon minlevel 161 || 
     type light minlevel 161 || key aardwolf minlevel 161
 
-  > dinv add 3.bag type potion || type pill
+  > dinv organize add 3.bag type potion || type pill
 
-  > dinv add 4.bag type portal
+  > dinv organize add 4.bag type portal
  
 Once the containers know what items they "own", we can "dinv organize ..."
 whichever items we want and any items matching the organize query will see if
