@@ -194,17 +194,17 @@ system.  The same weightings are used from level 1 all the way up to 291
 unless you manually change them.
  > dinv priority display psi
  
-Priority "psi": Levels 1 - 291
-        avedam = 4.000
-    offhandDam = 4.000
-           dam = 5.000
-           hit = 5.000
-           con = 10.000
-           str = 10.000
-           dex = 10.000
-          luck = 12.000
-           int = 15.000
-           wis = 15.000
+    Priority "psi": Levels 1 - 291
+            avedam = 4.000
+        offhandDam = 4.000
+               dam = 5.000
+               hit = 5.000
+               con = 10.000
+               str = 10.000
+               dex = 10.000
+              luck = 12.000
+               int = 15.000
+               wis = 15.000
  
 I've included a snippet from the output displaying a "priority" for a primary
 psi with at least one melee class.  I'm continually tweaking this, but this
@@ -230,59 +230,59 @@ there for other stats.  It really doesn't matter.
  
  > dinv priority display psi-melee
  
-Priority "psi-melee": Levels 1 - 50
-          mana = @R0.010
-            hp = @R0.020
-       allphys = @R0.030
-      allmagic = @R0.030
-           con = @R0.200
-    offhandDam = @R0.330
-           wis = 0.700
-           dex = 0.800
-           int = 0.800
-           hit = 0.850
-           dam = 0.900
-        avedam = 1.000
-          luck = 1.000
-           str = 1.000
-      irongrip = 2.000
-    detectevil = 2.000
-    detectgood = 2.000
-  detecthidden = 3.000
-   detectinvis = 4.000
-  regeneration = 5.000
-        flying = 5.000
-        shield = 5.000
-         invis = 10.000
-     dualwield = 20.000
-         haste = 20.000
-     sanctuary = 50.000
-Priority "psi-melee": Levels 51 - 70
-            hp = @R0.010
-          mana = @R0.010
-      allmagic = @R0.030
-       allphys = @R0.050
-           con = @R0.200
-    offhandDam = @R0.400
-           dex = @R0.500
-           wis = 0.800
-           hit = 0.800
-           dam = 0.900
-           int = 1.000
-          luck = 1.000
-        avedam = 1.000
-           str = 1.000
-    detectevil = 2.000
-    detectgood = 2.000
-  detecthidden = 3.000
-      irongrip = 3.000
-   detectinvis = 4.000
-        flying = 4.000
-         invis = 5.000
-        shield = 5.000
-         haste = 5.000
-  regeneration = 5.000
-     sanctuary = 10.000
+    Priority "psi-melee": Levels 1 - 50
+              mana = 0.010
+                hp = 0.020
+           allphys = 0.030
+          allmagic = 0.030
+               con = 0.200
+        offhandDam = 0.330
+               wis = 0.700
+               dex = 0.800
+               int = 0.800
+               hit = 0.850
+               dam = 0.900
+            avedam = 1.000
+              luck = 1.000
+               str = 1.000
+          irongrip = 2.000
+        detectevil = 2.000
+        detectgood = 2.000
+      detecthidden = 3.000
+       detectinvis = 4.000
+      regeneration = 5.000
+            flying = 5.000
+            shield = 5.000
+             invis = 10.000
+         dualwield = 20.000
+             haste = 20.000
+         sanctuary = 50.000
+    Priority "psi-melee": Levels 51 - 70
+                hp = 0.010
+              mana = 0.010
+          allmagic = 0.030
+           allphys = 0.050
+               con = 0.200
+        offhandDam = 0.400
+               dex = 0.500
+               wis = 0.800
+               hit = 0.800
+               dam = 0.900
+               int = 1.000
+              luck = 1.000
+            avedam = 1.000
+               str = 1.000
+        detectevil = 2.000
+        detectgood = 2.000
+      detecthidden = 3.000
+          irongrip = 3.000
+       detectinvis = 4.000
+            flying = 4.000
+             invis = 5.000
+            shield = 5.000
+             haste = 5.000
+      regeneration = 5.000
+         sanctuary = 10.000
 
 So...let's wear a "psi-melee" dynamic set for your current level:
  >dinv set wear psi-melee
