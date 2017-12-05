@@ -193,20 +193,20 @@ system.  The same weightings are used from level 1 all the way up to 291
 unless you manually change them.
  > dinv priority display psi
 
-Priority: "psi" 
-    MinLevel      1
-    MaxLevel    291
+    Priority: "psi" 
+      MinLevel      1
+      MaxLevel    291
  
-         str   1.00  : Value of 1 point of the strength stat
-         int   1.50  : Value of 1 point of the intelligence stat
-         wis   1.50  : Value of 1 point of the wisdom stat
-         dex   1.00  : Value of 1 point of the dexterity stat
-         con   1.00  : Value of 1 point of the constitution stat
-        luck   1.20  : Value of 1 point of the luck stat
-         dam   0.50  : Value of 1 point of damroll
-         hit   0.50  : Value of 1 point of hitroll
-      avedam   0.40  : Value of 1 point of primary weapon ave damage
-  offhandDam   0.40  : Value of 1 point of offhand weapon ave damage
+           str   1.00  : Value of 1 point of the strength stat
+           int   1.50  : Value of 1 point of the intelligence stat
+           wis   1.50  : Value of 1 point of the wisdom stat
+           dex   1.00  : Value of 1 point of the dexterity stat
+           con   1.00  : Value of 1 point of the constitution stat
+           luck   1.20  : Value of 1 point of the luck stat
+           dam   0.50  : Value of 1 point of damroll
+           hit   0.50  : Value of 1 point of hitroll
+        avedam   0.40  : Value of 1 point of primary weapon ave damage
+    offhandDam   0.40  : Value of 1 point of offhand weapon ave damage
  
 I've included a snippet from the output displaying a "priority" for a primary
 psi with at least one melee class.  I'm continually tweaking this, but this
@@ -232,40 +232,40 @@ there for other stats.  It really doesn't matter.
  
  > dinv priority display psi-melee
  
-Priority: "psi-melee"
+    Priority: "psi-melee"
  
-    MinLevel      1     51    101    131    171    201
-    MaxLevel     50    100    130    170    200    291
+        MinLevel      1     51    101    131    171    201
+        MaxLevel     50    100    130    170    200    291
 
-         str   1.00   0.90   0.80   0.70   0.70   0.60  : Value of 1 point of the strength stat
-         int   0.60   0.80   1.00   1.00   1.00   1.00  : Value of 1 point of the intelligence stat
-         wis   0.60   0.80   0.90   1.00   1.00   1.00  : Value of 1 point of the wisdom stat
-         dex   0.80   0.70   0.70   0.60   0.50   0.50  : Value of 1 point of the dexterity stat
-         con   0.20   0.30   0.40   0.50   0.50   0.50  : Value of 1 point of the constitution stat
-        luck   1.00   1.00   1.00   1.00   1.00   1.00  : Value of 1 point of the luck stat
-         dam   0.90   0.90   0.80   0.70   0.60   0.50  : Value of 1 point of damroll
-         hit   0.40   0.50   0.60   0.60   0.60   0.50  : Value of 1 point of hitroll
-      avedam   1.00   1.00   1.00   1.00   1.00   1.00  : Value of 1 point of primary weapon ave damage
-  offhandDam   0.30   0.40   0.50   0.60   0.70   0.85  : Value of 1 point of offhand weapon ave damage
-          hp   0.02   0.01   0.01   0.01   0.01   0.01  : Value of 1 hit point
-        mana   0.01   0.01   0.01   0.01   0.01   0.01  : Value of 1 mana point
-   sanctuary  50.00  10.00  10.00  10.00  10.00   5.00  : Value placed on the sanctuary effect 
-       haste  20.00   5.00   2.00   2.00   2.00   2.00  : Value placed on the haste effect 
-      flying   5.00   4.00   2.00   1.00   1.00   1.00  : Value placed on the flying effect 
-       invis  10.00   5.00   3.00   1.00   1.00   1.00  : Value placed on the invisible effect 
-regeneration   5.00   5.00   5.00   5.00   5.00   2.00  : Value placed on the regeneration effect
- detectinvis   4.00   4.00   2.00   2.00   2.00   2.00  : Value placed on the detect invis effect 
-detecthidden   3.00   3.00   2.00   2.00   2.00   2.00  : Value placed on the detect hidden effect 
-  detectevil   2.00   2.00   2.00   2.00   2.00   2.00  : Value placed on the detect evil effect 
-  detectgood   2.00   2.00   2.00   2.00   2.00   2.00  : Value placed on the detect good effect 
-   dualwield  20.00   0.00   0.00   0.00   0.00   0.00  : Value of an item's dual wield effect
-    irongrip   2.00   3.00  20.00  20.00  25.00  30.00  : Value of an item's irongrip effect
-      shield   5.00   5.00  10.00  20.00  25.00  30.00  : Value of a shield's damage reduction effect
-      maxint   0.00   0.00   0.00   0.00  10.00  40.00  : Value of hitting a level's intelligence ceiling
-      maxwis   0.00   0.00   0.00   0.00  10.00  40.00  : Value of hitting a level's wisdom ceiling
-     maxluck   0.00   0.00   0.00   0.00   5.00  20.00  : Value of hitting a level's luck ceiling
-    allmagic   0.03   0.03   0.05   0.05   0.05   0.05  : Value of 1 point in each magical resist type
-     allphys   0.03   0.05   0.10   0.10   0.10   0.10  : Value of 1 point in each physical resist type
+             str   1.00   0.90   0.80   0.70   0.70   0.60  : Value of 1 point of the strength stat
+             int   0.60   0.80   1.00   1.00   1.00   1.00  : Value of 1 point of the intelligence stat
+             wis   0.60   0.80   0.90   1.00   1.00   1.00  : Value of 1 point of the wisdom stat
+             dex   0.80   0.70   0.70   0.60   0.50   0.50  : Value of 1 point of the dexterity stat
+             con   0.20   0.30   0.40   0.50   0.50   0.50  : Value of 1 point of the constitution stat
+            luck   1.00   1.00   1.00   1.00   1.00   1.00  : Value of 1 point of the luck stat
+             dam   0.90   0.90   0.80   0.70   0.60   0.50  : Value of 1 point of damroll
+             hit   0.40   0.50   0.60   0.60   0.60   0.50  : Value of 1 point of hitroll
+          avedam   1.00   1.00   1.00   1.00   1.00   1.00  : Value of 1 point of primary weapon ave damage
+      offhandDam   0.30   0.40   0.50   0.60   0.70   0.85  : Value of 1 point of offhand weapon ave damage
+              hp   0.02   0.01   0.01   0.01   0.01   0.01  : Value of 1 hit point
+            mana   0.01   0.01   0.01   0.01   0.01   0.01  : Value of 1 mana point
+       sanctuary  50.00  10.00  10.00  10.00  10.00   5.00  : Value placed on the sanctuary effect 
+           haste  20.00   5.00   2.00   2.00   2.00   2.00  : Value placed on the haste effect 
+          flying   5.00   4.00   2.00   1.00   1.00   1.00  : Value placed on the flying effect 
+           invis  10.00   5.00   3.00   1.00   1.00   1.00  : Value placed on the invisible effect 
+    regeneration   5.00   5.00   5.00   5.00   5.00   2.00  : Value placed on the regeneration effect
+     detectinvis   4.00   4.00   2.00   2.00   2.00   2.00  : Value placed on the detect invis effect 
+    detecthidden   3.00   3.00   2.00   2.00   2.00   2.00  : Value placed on the detect hidden effect 
+      detectevil   2.00   2.00   2.00   2.00   2.00   2.00  : Value placed on the detect evil effect 
+      detectgood   2.00   2.00   2.00   2.00   2.00   2.00  : Value placed on the detect good effect 
+       dualwield  20.00   0.00   0.00   0.00   0.00   0.00  : Value of an item's dual wield effect
+        irongrip   2.00   3.00  20.00  20.00  25.00  30.00  : Value of an item's irongrip effect
+          shield   5.00   5.00  10.00  20.00  25.00  30.00  : Value of a shield's damage reduction effect
+          maxint   0.00   0.00   0.00   0.00  10.00  40.00  : Value of hitting a level's intelligence ceiling
+          maxwis   0.00   0.00   0.00   0.00  10.00  40.00  : Value of hitting a level's wisdom ceiling
+         maxluck   0.00   0.00   0.00   0.00   5.00  20.00  : Value of hitting a level's luck ceiling
+        allmagic   0.03   0.03   0.05   0.05   0.05   0.05  : Value of 1 point in each magical resist type
+         allphys   0.03   0.05   0.10   0.10   0.10   0.10  : Value of 1 point in each physical resist type
 
 So...let's wear a "psi-melee" dynamic set for your current level:
  >dinv set wear psi-melee
