@@ -202,7 +202,7 @@ unless you manually change them.
            wis   1.50  : Value of 1 point of the wisdom stat
            dex   1.00  : Value of 1 point of the dexterity stat
            con   1.00  : Value of 1 point of the constitution stat
-           luck   1.20  : Value of 1 point of the luck stat
+           luck  1.20  : Value of 1 point of the luck stat
            dam   0.50  : Value of 1 point of damroll
            hit   0.50  : Value of 1 point of hitroll
         avedam   0.40  : Value of 1 point of primary weapon ave damage
