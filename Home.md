@@ -132,10 +132,12 @@ main inventory and you want to move it to whichever container it belongs.
 We can use the relative name "awesomeness" to indicate which item we want.
  > dinv organize rname awesomeness
  
-An empty query string (in other words, you don't give one) matches everything
-in your inventory.  If you are remorting and want to put all of your equipment
-away, use an empty query.  Boom.  Everything is now nicely organized :)
- > dinv organize
+The "all" query string matches everything in your inventory.  If you are reporting
+and want to put all of your equipment away, use "all".  Boom.  Everything is now
+nicely organized :)  You can also use the empty query string (i.e., don't give one
+and just use "dinv organize") to organize all of your items that are not currently
+equipped.
+ > dinv organize all
  
 Ok, hopefully your appetite has been appropriately whetted :)  Now let's get
 to the really fun stuff -- equipment sets!
@@ -185,26 +187,26 @@ using a priority with the name of that class.  For example, there are "mage",
 "paladin", "ranger", etc. priorities that use the scoring system as reported
 on aard by the "compare set" command.  I don't recommend using these defaults
 by themselves, but they can be a convenient starting place for experimentation.
-At some point in the future, I'd like to add a GUI window for you to edit
-priorities.  In the meantime, you'll need to tweak the plugin file directly
-to change your stat weighting values.  The helpfiles cover that too.
  
 Here is how a primary psi's stats are weighted in aard's default scoring
 system.  The same weightings are used from level 1 all the way up to 291
 unless you manually change them.
  > dinv priority display psi
+
+Priority: "psi" 
+    MinLevel      1
+    MaxLevel    291
  
-    Priority "psi": Levels 1 - 291
-            avedam = 4.000
-        offhandDam = 4.000
-               dam = 5.000
-               hit = 5.000
-               con = 10.000
-               str = 10.000
-               dex = 10.000
-              luck = 12.000
-               int = 15.000
-               wis = 15.000
+         str   1.00  : Value of 1 point of the strength stat
+         int   1.50  : Value of 1 point of the intelligence stat
+         wis   1.50  : Value of 1 point of the wisdom stat
+         dex   1.00  : Value of 1 point of the dexterity stat
+         con   1.00  : Value of 1 point of the constitution stat
+        luck   1.20  : Value of 1 point of the luck stat
+         dam   0.50  : Value of 1 point of damroll
+         hit   0.50  : Value of 1 point of hitroll
+      avedam   0.40  : Value of 1 point of primary weapon ave damage
+  offhandDam   0.40  : Value of 1 point of offhand weapon ave damage
  
 I've included a snippet from the output displaying a "priority" for a primary
 psi with at least one melee class.  I'm continually tweaking this, but this
@@ -230,59 +232,40 @@ there for other stats.  It really doesn't matter.
  
  > dinv priority display psi-melee
  
-    Priority "psi-melee": Levels 1 - 50
-              mana = 0.010
-                hp = 0.020
-           allphys = 0.030
-          allmagic = 0.030
-               con = 0.200
-        offhandDam = 0.330
-               wis = 0.700
-               dex = 0.800
-               int = 0.800
-               hit = 0.850
-               dam = 0.900
-            avedam = 1.000
-              luck = 1.000
-               str = 1.000
-          irongrip = 2.000
-        detectevil = 2.000
-        detectgood = 2.000
-      detecthidden = 3.000
-       detectinvis = 4.000
-      regeneration = 5.000
-            flying = 5.000
-            shield = 5.000
-             invis = 10.000
-         dualwield = 20.000
-             haste = 20.000
-         sanctuary = 50.000
-    Priority "psi-melee": Levels 51 - 70
-                hp = 0.010
-              mana = 0.010
-          allmagic = 0.030
-           allphys = 0.050
-               con = 0.200
-        offhandDam = 0.400
-               dex = 0.500
-               wis = 0.800
-               hit = 0.800
-               dam = 0.900
-               int = 1.000
-              luck = 1.000
-            avedam = 1.000
-               str = 1.000
-        detectevil = 2.000
-        detectgood = 2.000
-      detecthidden = 3.000
-          irongrip = 3.000
-       detectinvis = 4.000
-            flying = 4.000
-             invis = 5.000
-            shield = 5.000
-             haste = 5.000
-      regeneration = 5.000
-         sanctuary = 10.000
+Priority: "psi-melee"
+ 
+    MinLevel      1     51    101    131    171    201
+    MaxLevel     50    100    130    170    200    291
+
+         str   1.00   0.90   0.80   0.70   0.70   0.60  : Value of 1 point of the strength stat
+         int   0.60   0.80   1.00   1.00   1.00   1.00  : Value of 1 point of the intelligence stat
+         wis   0.60   0.80   0.90   1.00   1.00   1.00  : Value of 1 point of the wisdom stat
+         dex   0.80   0.70   0.70   0.60   0.50   0.50  : Value of 1 point of the dexterity stat
+         con   0.20   0.30   0.40   0.50   0.50   0.50  : Value of 1 point of the constitution stat
+        luck   1.00   1.00   1.00   1.00   1.00   1.00  : Value of 1 point of the luck stat
+         dam   0.90   0.90   0.80   0.70   0.60   0.50  : Value of 1 point of damroll
+         hit   0.40   0.50   0.60   0.60   0.60   0.50  : Value of 1 point of hitroll
+      avedam   1.00   1.00   1.00   1.00   1.00   1.00  : Value of 1 point of primary weapon ave damage
+  offhandDam   0.30   0.40   0.50   0.60   0.70   0.85  : Value of 1 point of offhand weapon ave damage
+          hp   0.02   0.01   0.01   0.01   0.01   0.01  : Value of 1 hit point
+        mana   0.01   0.01   0.01   0.01   0.01   0.01  : Value of 1 mana point
+   sanctuary  50.00  10.00  10.00  10.00  10.00   5.00  : Value placed on the sanctuary effect 
+       haste  20.00   5.00   2.00   2.00   2.00   2.00  : Value placed on the haste effect 
+      flying   5.00   4.00   2.00   1.00   1.00   1.00  : Value placed on the flying effect 
+       invis  10.00   5.00   3.00   1.00   1.00   1.00  : Value placed on the invisible effect 
+regeneration   5.00   5.00   5.00   5.00   5.00   2.00  : Value placed on the regeneration effect
+ detectinvis   4.00   4.00   2.00   2.00   2.00   2.00  : Value placed on the detect invis effect 
+detecthidden   3.00   3.00   2.00   2.00   2.00   2.00  : Value placed on the detect hidden effect 
+  detectevil   2.00   2.00   2.00   2.00   2.00   2.00  : Value placed on the detect evil effect 
+  detectgood   2.00   2.00   2.00   2.00   2.00   2.00  : Value placed on the detect good effect 
+   dualwield  20.00   0.00   0.00   0.00   0.00   0.00  : Value of an item's dual wield effect
+    irongrip   2.00   3.00  20.00  20.00  25.00  30.00  : Value of an item's irongrip effect
+      shield   5.00   5.00  10.00  20.00  25.00  30.00  : Value of a shield's damage reduction effect
+      maxint   0.00   0.00   0.00   0.00  10.00  40.00  : Value of hitting a level's intelligence ceiling
+      maxwis   0.00   0.00   0.00   0.00  10.00  40.00  : Value of hitting a level's wisdom ceiling
+     maxluck   0.00   0.00   0.00   0.00   5.00  20.00  : Value of hitting a level's luck ceiling
+    allmagic   0.03   0.03   0.05   0.05   0.05   0.05  : Value of 1 point in each magical resist type
+     allphys   0.03   0.05   0.10   0.10   0.10   0.10  : Value of 1 point in each physical resist type
 
 So...let's wear a "psi-melee" dynamic set for your current level:
  >dinv set wear psi-melee
@@ -306,7 +289,7 @@ optimal equipment for other levels.
  
 You can also create priorities for specific scenarios.  For example, I use an
 "enchanter" priority so that I can quickly and easily wear a set that boosts
-int, wis, and luck when I want to enchant something.  I use a "balance" 
+int, wis, and luck when I want to enchant something.  I use a "psi-balance" 
 priority when I'm desperate to max wis and int.  It finds the set that has
 the biggest difference between int and wis so that I'll get the maximum boost
 to wis when I cast mental balance.  You could create priorities that
